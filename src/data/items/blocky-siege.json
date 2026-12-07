@@ -31,7 +31,7 @@
     },
     {
       "id": "multi_cannon",
-      "name": "Burst-Cannon",
+      "name": "Burster",
       "kind": "block",
       "description": "Shoots any Item",
       "icon": "/mods/blocky-siege/items/multi_cannon.png"
@@ -91,6 +91,13 @@
       "kind": "block",
       "description": "",
       "icon": null
+    },
+    {
+      "id": "soul_bomb",
+      "name": "Soul Bomb",
+      "kind": "block",
+      "description": "",
+      "icon": "/mods/blocky-siege/items/soul_bomb.png"
     },
     {
       "id": "spewer_cannon",
