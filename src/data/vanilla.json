@@ -247,6 +247,10 @@
   "name": "Dripstone Block",
   "icon": "/vanilla/renders/dripstone_block.png"
  },
+ "echo_shard": {
+  "name": "Echo Shard",
+  "icon": "/vanilla/echo_shard.png"
+ },
  "emerald": {
   "name": "Emerald",
   "icon": "/vanilla/emerald.png"

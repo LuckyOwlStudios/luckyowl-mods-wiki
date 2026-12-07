@@ -129,116 +129,6 @@
   "station": "crafting",
   "shapeless": false,
   "grid": [
-   {
-    "ids": [
-     "minecraft:iron_ingot"
-    ]
-   },
-   {
-    "ids": [
-     "minecraft:crossbow"
-    ]
-   },
-   {
-    "ids": [
-     "minecraft:iron_ingot"
-    ]
-   },
-   {
-    "ids": [
-     "minecraft:oak_planks",
-     "minecraft:spruce_planks",
-     "minecraft:birch_planks",
-     "minecraft:jungle_planks",
-     "minecraft:acacia_planks",
-     "minecraft:dark_oak_planks",
-     "minecraft:crimson_planks",
-     "minecraft:warped_planks",
-     "minecraft:mangrove_planks",
-     "minecraft:bamboo_planks",
-     "minecraft:cherry_planks"
-    ],
-    "tag": "minecraft:planks"
-   },
-   {
-    "ids": [
-     "minecraft:iron_block"
-    ]
-   },
-   {
-    "ids": [
-     "minecraft:oak_planks",
-     "minecraft:spruce_planks",
-     "minecraft:birch_planks",
-     "minecraft:jungle_planks",
-     "minecraft:acacia_planks",
-     "minecraft:dark_oak_planks",
-     "minecraft:crimson_planks",
-     "minecraft:warped_planks",
-     "minecraft:mangrove_planks",
-     "minecraft:bamboo_planks",
-     "minecraft:cherry_planks"
-    ],
-    "tag": "minecraft:planks"
-   },
-   {
-    "ids": [
-     "minecraft:oak_planks",
-     "minecraft:spruce_planks",
-     "minecraft:birch_planks",
-     "minecraft:jungle_planks",
-     "minecraft:acacia_planks",
-     "minecraft:dark_oak_planks",
-     "minecraft:crimson_planks",
-     "minecraft:warped_planks",
-     "minecraft:mangrove_planks",
-     "minecraft:bamboo_planks",
-     "minecraft:cherry_planks"
-    ],
-    "tag": "minecraft:planks"
-   },
-   {
-    "ids": [
-     "minecraft:oak_planks",
-     "minecraft:spruce_planks",
-     "minecraft:birch_planks",
-     "minecraft:jungle_planks",
-     "minecraft:acacia_planks",
-     "minecraft:dark_oak_planks",
-     "minecraft:crimson_planks",
-     "minecraft:warped_planks",
-     "minecraft:mangrove_planks",
-     "minecraft:bamboo_planks",
-     "minecraft:cherry_planks"
-    ],
-    "tag": "minecraft:planks"
-   },
-   {
-    "ids": [
-     "minecraft:oak_planks",
-     "minecraft:spruce_planks",
-     "minecraft:birch_planks",
-     "minecraft:jungle_planks",
-     "minecraft:acacia_planks",
-     "minecraft:dark_oak_planks",
-     "minecraft:crimson_planks",
-     "minecraft:warped_planks",
-     "minecraft:mangrove_planks",
-     "minecraft:bamboo_planks",
-     "minecraft:cherry_planks"
-    ],
-    "tag": "minecraft:planks"
-   }
-  ],
-  "result": {
-   "id": "blockysiege:crossbow_golem_block",
-   "count": 1
-  }
- },
- {
-  "station": "crafting",
-  "shapeless": false,
-  "grid": [
    null,
    {
     "ids": [
@@ -310,6 +200,45 @@
   ],
   "result": {
    "id": "blockysiege:frost_bomb",
+   "count": 1
+  }
+ },
+ {
+  "station": "crafting",
+  "shapeless": false,
+  "grid": [
+   null,
+   {
+    "ids": [
+     "minecraft:glass"
+    ]
+   },
+   null,
+   {
+    "ids": [
+     "minecraft:glass"
+    ]
+   },
+   {
+    "ids": [
+     "minecraft:echo_shard"
+    ]
+   },
+   {
+    "ids": [
+     "minecraft:glass"
+    ]
+   },
+   null,
+   {
+    "ids": [
+     "minecraft:glass"
+    ]
+   },
+   null
+  ],
+  "result": {
+   "id": "blockysiege:soul_bomb",
    "count": 1
   }
  },

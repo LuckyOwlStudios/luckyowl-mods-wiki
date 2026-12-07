@@ -12,6 +12,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { stripToApng } from './lib/assets.mjs';
 
 const [slug, repoArg, nsArg] = process.argv.slice(2);
 if (!slug || !repoArg) {
@@ -159,7 +160,16 @@ advancements.sort((a, b) => a.title.localeCompare(b.title));
 const iconDir = path.join(wikiRoot, 'public', 'mods', slug, 'items');
 // Existing icons are kept, so hand-made icons (e.g. for 3D blocks) survive a re-import.
 fs.mkdirSync(iconDir, { recursive: true });
-for (const it of items) { if (it._file) fs.copyFileSync(it._file, path.join(iconDir, it.id + '.png')); delete it._file; }
+for (const it of items) {
+  if (it._file) {
+    const out = path.join(iconDir, it.id + '.png');
+    // Animated textures are a strip of frames: turn them into an animated PNG instead of a tall sprite.
+    const meta = it._file + '.mcmeta';
+    const apng = fs.existsSync(meta) && stripToApng(fs.readFileSync(it._file), JSON.parse(fs.readFileSync(meta, 'utf8')));
+    if (apng) fs.writeFileSync(out, apng); else fs.copyFileSync(it._file, out);
+  }
+  delete it._file;
+}
 fs.mkdirSync(path.join(wikiRoot, 'src', 'data', 'items'), { recursive: true });
 fs.writeFileSync(path.join(wikiRoot, 'src', 'data', 'items', slug + '.json'), JSON.stringify({ namespace: ns, items, ...(advancements.length ? { advancements } : {}) }, null, 2) + '\n');
 console.log(`${slug}: ${items.length} entries from namespace "${ns}" (${items.filter((i) => i.icon).length} with icons)${advancements.length ? `, ${advancements.length} advancements` : ''}`);
