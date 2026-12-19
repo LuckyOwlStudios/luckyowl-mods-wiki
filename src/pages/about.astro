@@ -1,10 +1,11 @@
 ---
-// ✏️ This page is yours to write. Replace the draft text below with your own story.
 import Base from '../layouts/Base.astro';
 import ModCard from '../components/ModCard.astro';
 import { site } from '../site.config';
 import { allMods, url } from '../lib';
 const mods = await allMods();
+const released = mods.filter((m) => m.data.status !== 'upcoming');
+const upcoming = mods.filter((m) => m.data.status === 'upcoming');
 ---
 <Base title="About LuckyOwl" description="About LuckyOwl (LuckyOwl Studios), the maker of Spelunker's Charm, Lucky's Wardrobe, Blocky Siege and more Minecraft mods." wide>
   <div class="about-hero">
@@ -16,21 +17,33 @@ const mods = await allMods();
   </div>
 
   <article class="prose">
-    <p>Hi, I'm LuckyOwl. I make Minecraft mods that add to the game while keeping the vanilla look and feel: deeper caves to explore, clothes to dress up in, siege weapons, furniture, building blocks and more.</p>
-    <p>Lucky's Wardrobe alone has passed 500,000 downloads, and every mod on this wiki is built for current Minecraft versions on NeoForge and Fabric.</p>
+    <p>Hi, I'm LuckyOwl. I make Minecraft mods that add to the game while keeping the vanilla look and feel: deeper caves to explore, clothes to dress up in, siege weapons, furniture, building blocks and more. Everything is drawn in Minecraft's own pixel style, so the new content sits next to vanilla blocks and items without looking out of place.</p>
+    <p>Lucky's Wardrobe alone has passed 500,000 downloads, and the mods on this wiki are built for Minecraft {mods[0]?.data.minecraft ?? '1.21.1'}, most of them on both NeoForge and Fabric.</p>
 
-    <h2>How I got started</h2>
-    <p><em>Write a few lines here about how you got into modding, what tools you use (Blockbench, IntelliJ, NeoForge…) and what inspires your mods.</em></p>
+    <h2>What this wiki is</h2>
+    <p>This is the official wiki for my mods. I write and maintain it myself, so it's the place to find out how something actually works: what a block does, how to craft it, where it spawns, and what each config option changes. Item lists, recipes and icons are pulled straight from each mod's own files, so they match the version you're playing. The guides and overview pages on top of that are written by hand.</p>
+    <p>The wiki is updated whenever a mod gets an update. If something here is wrong or out of date, please <a href={url('/contact/')}>let me know</a>.</p>
 
-    <h2>What I'm working on</h2>
-    <p><em>Tease upcoming mods or updates here. Pages people come back to are great for ads and SEO.</em></p>
+    <h2>The mods</h2>
+    <ul>
+      {released.map((m) => <li><a href={url(`/mods/${m.id}/`)}><strong>{m.data.name}</strong></a>: {m.data.tagline}</li>)}
+    </ul>
+
+    {upcoming.length > 0 && <>
+      <h2>What I'm working on</h2>
+      <p>These are in development. Their pages show what's planned so far and are filled in as the mods take shape:</p>
+      <ul>
+        {upcoming.map((m) => <li><a href={url(`/mods/${m.id}/`)}><strong>{m.data.name}</strong></a>: {m.data.tagline}</li>)}
+      </ul>
+    </>}
 
     <h2>Get in touch</h2>
+    <p>The best ways to reach me are listed on the <a href={url('/contact/')}>contact page</a>.</p>
     <ul>
-      {site.links.curseforge && <li><a href={site.links.curseforge}>CurseForge</a></li>}
+      {site.links.discord && <li><a href={site.links.discord}>Discord</a> for questions, previews and chatting with other players</li>}
+      <li><a href={site.links.github}>GitHub</a> for source code and <a href={url('/guides/report-a-bug/')}>bug reports</a></li>
+      {site.links.modrinth && <li><a href={site.links.modrinth}>Modrinth</a> for downloads</li>}
       {site.links.modpack && <li><a href={site.links.modpack}>The official LuckyOwl modpack</a> on CurseForge</li>}
-      {site.links.discord && <li><a href={site.links.discord}>Discord</a></li>}
-      <li><a href={site.links.github}>GitHub</a> for source code and bug reports</li>
     </ul>
   </article>
 

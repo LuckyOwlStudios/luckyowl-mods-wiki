@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+import { url } from '../lib';
+---
+<Base title="Contact" description="How to contact LuckyOwl about the mods, this wiki, bug reports, modpacks and business enquiries." wide>
+  <h1>Contact</h1>
+  <p class="lead">Questions, bug reports, ideas or corrections to the wiki are all welcome. Here's where to send them so they reach me fastest.</p>
+  <article class="prose">
+    {site.links.discord && <>
+      <h2>Discord (fastest)</h2>
+      <p>The <a href={site.links.discord}>LuckyOwl Discord server</a> is the quickest way to reach me and other players. Ask how something works, share your builds, get previews of upcoming mods, or send me a direct message there for anything else.</p>
+    </>}
+
+    <h2>Bug reports and crashes</h2>
+    <p>Bugs and crashes are tracked on each mod's GitHub page, where I can follow up and link the fix. The <a href={url('/guides/report-a-bug/')}>Report a bug</a> guide lists every mod's issue tracker and what to include (Minecraft version, loader, mod version and your log file).</p>
+
+    <h2>Mistakes on the wiki</h2>
+    <p>If a page here is wrong, missing something or out of date, tell me on Discord or open an issue on the <a href={`${site.links.github}/luckyowl-mods-wiki/issues`}>wiki's GitHub repository</a>. Please include the page's address and what should change.</p>
+
+    <h2>Modpacks, videos and business</h2>
+    <p>For modpack, video, server or business questions, reach out on Discord or through my profiles below.</p>
+    <ul>
+      <li><a href={site.links.github}>GitHub</a></li>
+      {site.links.modrinth && <li><a href={site.links.modrinth}>Modrinth</a></li>}
+      {site.links.curseforge && <li><a href={site.links.curseforge}>CurseForge</a></li>}
+      {site.links.modpack && <li><a href={site.links.modpack}>The official LuckyOwl modpack</a></li>}
+    </ul>
+
+    <h2>Privacy</h2>
+    <p>This wiki has no accounts or forms and doesn't collect your details. See the <a href={url('/privacy/')}>privacy policy</a> for how cookies and ads work on the site.</p>
+  </article>
+</Base>

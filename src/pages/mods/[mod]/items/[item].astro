@@ -29,7 +29,9 @@ const makes = used.filter((m) => m.href);
 const makesElsewhere = used.filter((m) => !m.href).map((m) => m.recipe);
 const desc = item.description || `${item.name} is ${kindLabel === 'Item' ? 'an item' : 'a block'} added by ${mod.data.name}.`;
 ---
-<Base mod={mod} title={`${item.name} (${mod.data.name})`} description={`${notes?.data.summary || desc} Learn about ${item.name} from the ${mod.data.name} Minecraft mod.`} image={item.icon ?? undefined}>
+{/* Pages without a hand-written write-up are mostly generated (icon, recipe, links), so they're kept
+    out of search engines and get no ads until someone writes notes for them in src/content/items. */}
+<Base mod={mod} noindex={!notes} title={`${item.name} (${mod.data.name})`} description={`${notes?.data.summary || desc} Learn about ${item.name} from the ${mod.data.name} Minecraft mod.`} image={item.icon ?? undefined}>
   <div class="breadcrumbs" data-pagefind-ignore><a href={url('/')}>Home</a> / <a href={url(`/mods/${mod.id}/`)}>{mod.data.name}</a> / {kindLabel}s / {item.name}</div>
   <h1>{item.name}</h1>
   {/* The in-game tooltip is only shown when there's no hand-written write-up.
@@ -71,7 +73,7 @@ const desc = item.description || `${item.name} is ${kindLabel === 'Item' ? 'an i
     </section>
   )}
 
-  <AdSlot slot="inContent" />
+  {notes && <AdSlot slot="inContent" />}
 
   {related.length > 0 && (
     <section class="item-section" data-pagefind-ignore>
