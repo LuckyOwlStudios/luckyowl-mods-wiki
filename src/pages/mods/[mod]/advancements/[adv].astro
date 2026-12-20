@@ -1,7 +1,6 @@
 ---
 import Base from '../../../../layouts/Base.astro';
 import AdvancementCard from '../../../../components/AdvancementCard.astro';
-import AdSlot from '../../../../components/AdSlot.astro';
 import { allMods, advancementsFor, lookup, url } from '../../../../lib';
 
 export async function getStaticPaths() {
@@ -16,7 +15,8 @@ const FRAME = {
   challenge: 'a challenge, the hardest kind, announced with a special sound',
 };
 ---
-<Base mod={mod} title={`${adv.title} (${mod.data.name} advancement)`} description={`${adv.title}: ${adv.description} An advancement from the ${mod.data.name} Minecraft mod.`}>
+{/* Generated from the mod's data files only, so kept out of search engines and ad-free. */}
+<Base mod={mod} noindex title={`${adv.title} (${mod.data.name} advancement)`} description={`${adv.title}: ${adv.description} An advancement from the ${mod.data.name} Minecraft mod.`}>
   <div class="breadcrumbs" data-pagefind-ignore><a href={url('/')}>Home</a> / <a href={url(`/mods/${mod.id}/`)}>{mod.data.name}</a> / <a href={url(`/mods/${mod.id}/#advancements`)}>Advancements</a> / {adv.title}</div>
   <h1>{adv.title}</h1>
   <p class="lead">{adv.description}</p>
@@ -31,8 +31,6 @@ const FRAME = {
       {icon?.href && <li>Its icon is the <a href={url(icon.href)}>{icon.name}</a>.</li>}
     </ul>
   </article>
-
-  <AdSlot slot="inContent" />
 
   {others.length > 0 && (
     <section class="item-section" data-pagefind-ignore>
