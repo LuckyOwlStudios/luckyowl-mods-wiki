@@ -278,6 +278,8 @@ export function animatedPng(frames, delayMs = 700) {
   const first = chunks(frames[0]);
   const ihdr = first.find((c) => c.type === 'IHDR').data;
   const parts = [frames[0].subarray(0, 8), chunk('IHDR', ihdr)];
+  // Palette images need their palette (and its transparency) before the animation chunks.
+  for (const c of first) if (c.type === 'PLTE' || c.type === 'tRNS') parts.push(chunk(c.type, c.data));
   const actl = Buffer.alloc(8); actl.writeUInt32BE(frames.length, 0); actl.writeUInt32BE(0, 4);
   parts.push(chunk('acTL', actl));
   let seq = 0;
@@ -293,4 +295,39 @@ export function animatedPng(frames, delayMs = 700) {
   });
   parts.push(chunk('IEND', Buffer.alloc(0)));
   return Buffer.concat(parts);
+}
+
+/**
+ * Turns an animated Minecraft texture (a vertical strip of square frames, with a .mcmeta beside it)
+ * into a looping APNG. Returns null if the PNG isn't a strip this can split (e.g. interlaced).
+ */
+export function stripToApng(png, mcmeta = {}) {
+  const cs = chunks(png);
+  const ihdr = cs.find((c) => c.type === 'IHDR').data;
+  const width = ihdr.readUInt32BE(0), height = ihdr.readUInt32BE(4), depth = ihdr[8], color = ihdr[9];
+  if (ihdr[12] !== 0 || height <= width || height % width) return null;
+  const channels = { 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 }[color];
+  const bits = channels * depth, bpp = Math.max(1, Math.ceil(bits / 8)), rowBytes = Math.ceil((width * bits) / 8);
+  const raw = zlib.inflateSync(Buffer.concat(cs.filter((c) => c.type === 'IDAT').map((c) => c.data)));
+  // Undo the scanline filters so each frame can be stored on its own.
+  const rows = [];
+  for (let y = 0, prev = Buffer.alloc(rowBytes); y < height; y++) {
+    const f = raw[y * (rowBytes + 1)], line = Buffer.from(raw.subarray(y * (rowBytes + 1) + 1, (y + 1) * (rowBytes + 1)));
+    for (let x = 0; x < rowBytes; x++) {
+      const a = x >= bpp ? line[x - bpp] : 0, b = prev[x], c = x >= bpp ? prev[x - bpp] : 0;
+      const pa = Math.abs(b - c), pb = Math.abs(a - c), pc = Math.abs(a + b - 2 * c);
+      line[x] = (line[x] + [0, a, b, (a + b) >> 1, pa <= pb && pa <= pc ? a : pb <= pc ? b : c][f]) & 0xff;
+    }
+    rows.push(line); prev = line;
+  }
+  const count = height / width;
+  const anim = mcmeta.animation || {};
+  const order = (anim.frames || [...Array(count).keys()]).map((f) => (typeof f === 'object' ? f.index : f)).filter((i) => i < count);
+  const frameIhdr = Buffer.from(ihdr); frameIhdr.writeUInt32BE(width, 4);
+  const extra = cs.filter((c) => c.type === 'PLTE' || c.type === 'tRNS').map((c) => chunk(c.type, c.data));
+  const frames = order.map((i) => {
+    const data = Buffer.concat(rows.slice(i * width, (i + 1) * width).map((r) => Buffer.concat([Buffer.alloc(1), r])));
+    return Buffer.concat([png.subarray(0, 8), chunk('IHDR', frameIhdr), ...extra, chunk('IDAT', zlib.deflateSync(data)), chunk('IEND', Buffer.alloc(0))]);
+  });
+  return animatedPng(frames, (anim.frametime || 1) * 50);
 }
